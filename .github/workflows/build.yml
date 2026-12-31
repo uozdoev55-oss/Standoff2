@@ -8,6 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Fetch And64InlineHook
+        run: git clone --depth 1 https://github.com/Rprop/And64InlineHook.git jni/And64InlineHook
+
       - name: Configure & Build
         run: |
           NDK_HOME=${ANDROID_NDK_LATEST_HOME}

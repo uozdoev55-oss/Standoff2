@@ -2,7 +2,7 @@
 #include <EGL/egl.h>
 #include <GLES3/gl3.h>
 #include <android/log.h>
-#include <dobby.h>
+#include "And64InlineHook/And64InlineHook.hpp"
 #include <imgui.h>
 #include <imgui_impl_opengl3.h>
 #include <cmath>
@@ -309,22 +309,22 @@ namespace Hooks {
     inline void InstallAll(uintptr_t il2cppBase) {
         g_il2cppBase = il2cppBase;
 
-        DobbyHook(reinterpret_cast<void*>(il2cppBase + Config::VerifiedRva::AppVerification_SetIsRooted),
+        A64HookFunction(reinterpret_cast<void*>(il2cppBase + Config::VerifiedRva::AppVerification_SetIsRooted),
                   reinterpret_cast<void*>(Hooked_SetIsRooted), reinterpret_cast<void**>(&orig_SetIsRooted));
 
-        DobbyHook(reinterpret_cast<void*>(il2cppBase + Config::VerifiedRva::AppVerification_SetApkHash),
+        A64HookFunction(reinterpret_cast<void*>(il2cppBase + Config::VerifiedRva::AppVerification_SetApkHash),
                   reinterpret_cast<void*>(Hooked_SetApkHash), reinterpret_cast<void**>(&orig_SetApkHash));
 
-        DobbyHook(reinterpret_cast<void*>(il2cppBase + Config::VerifiedRva::AppVerification_SetContentHash),
+        A64HookFunction(reinterpret_cast<void*>(il2cppBase + Config::VerifiedRva::AppVerification_SetContentHash),
                   reinterpret_cast<void*>(Hooked_SetContentHash), reinterpret_cast<void**>(&orig_SetContentHash));
 
-        DobbyHook(reinterpret_cast<void*>(il2cppBase + Config::EspRva::Player_Ctor),
+        A64HookFunction(reinterpret_cast<void*>(il2cppBase + Config::EspRva::Player_Ctor),
                   reinterpret_cast<void*>(Hooked_PlayerCtor), reinterpret_cast<void**>(&orig_PlayerCtor));
 
-        DobbyHook(reinterpret_cast<void*>(il2cppBase + Config::EspRva::Player_Cleanup),
+        A64HookFunction(reinterpret_cast<void*>(il2cppBase + Config::EspRva::Player_Cleanup),
                   reinterpret_cast<void*>(Hooked_PlayerCleanup), reinterpret_cast<void**>(&orig_PlayerCleanup));
 
-        DobbyHook(reinterpret_cast<void*>(&eglSwapBuffers),
+        A64HookFunction(reinterpret_cast<void*>(&eglSwapBuffers),
                   reinterpret_cast<void*>(Hooked_eglSwapBuffers), reinterpret_cast<void**>(&orig_eglSwapBuffers));
 
         LOGI("All hooks installed");
