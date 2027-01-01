@@ -2,7 +2,7 @@
 #include <cstdint>
 
 namespace Config {
-    constexpr const char* TARGET_LIB = "libil2cpp.so";
+    constexpr const char* TARGET_LIB = "libunity.so";
 
     // Verified against api-il2cpp.txt, dump.cs, integrity_full.txt (Standoff 2 v1.2.0)
     namespace VerifiedRva {
