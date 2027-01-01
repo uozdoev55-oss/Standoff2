@@ -26,6 +26,8 @@ namespace Hooks {
     using Il2CppStringNewFn = void* (*)(const char* str);
     using GetMainCameraFn   = void* (*)();
     using GetMatrixFn       = Matrix4x4 (*)(void* camera);
+    using GetTransformFn    = void* (*)(void* component);
+    using SetEulerAnglesFn  = void (*)(void* transform, Vec3 euler);
     using PlayerGetPosFn    = Vec3 (*)(void* player);
     using PlayerGetBoolFn   = bool (*)(void* player);
     using PlayerGetByteFn   = uint8_t (*)(void* player);
